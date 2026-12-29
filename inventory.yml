@@ -1,0 +1,24 @@
+local:
+  hosts:
+    localhost:
+      ansible_connection: local
+
+webservers:
+  hosts:
+    node1:
+      ansible_host: 10.10.10.11
+    node2:
+      ansible_host: 10.10.10.12
+
+dbservers:
+  hosts:
+    node3:
+      ansible_host: 10.10.10.13
+
+devmachines:
+  hosts:
+    node1:
+      ansible_host: 10.10.10.11
+    node3: 
+      ansible_host: 10.10.10.13
+
