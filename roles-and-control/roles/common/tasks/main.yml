@@ -1,0 +1,10 @@
+--- #common tasks
+
+- include_tasks: debian.yml
+  when: "ansible_os_family == 'Debian'"
+- include_tasks: redhat.yml
+  when: "ansible_os_family == 'RedHat'"
+- name: add the developer group
+  group:
+    name: developers
+    state: present

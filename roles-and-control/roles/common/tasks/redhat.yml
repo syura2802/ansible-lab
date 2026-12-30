@@ -1,0 +1,10 @@
+--- #set up for redhat
+
+- name: install common packages
+  yum:
+    name: "{{ item }}"
+    state: latest
+  with_items:
+    - git
+    - zsh
+    - vim

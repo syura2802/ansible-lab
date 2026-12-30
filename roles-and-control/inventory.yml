@@ -1,0 +1,22 @@
+backend-developers:
+  hosts:
+    node1:
+      ansible_host: 10.10.10.11
+
+web-developers:
+  hosts:
+    node2:
+      ansible_host: 10.10.10.12
+  hosts:
+    redhat-node:
+      ansible_host: 10.10.10.14
+
+devmachines:
+  children:
+    web-developers:
+    backend-developers:
+
+server:
+  hosts:
+    node3:
+      ansible_host: 10.10.10.13

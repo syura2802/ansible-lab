@@ -1,0 +1,6 @@
+--- #redhat task for nodejs
+
+- name: install nodejs
+  ansible.builtin.dnf:
+    name: nodejs
+    state: present

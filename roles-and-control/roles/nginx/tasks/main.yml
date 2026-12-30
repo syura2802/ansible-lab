@@ -1,0 +1,16 @@
+#Geting up nginx service
+
+- name: install nginx
+  apt:
+    name: nginx
+    state: latest
+    update_cache: yes
+- name: get up the nginx service
+  service:
+    name: nginx
+    state: started
+- name: fake a configuration
+  file:
+    path: nginx.conf
+    state: touch
+  notify: restart nginx
