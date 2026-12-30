@@ -9,6 +9,8 @@ webservers:
       ansible_host: 10.10.10.11
     node2:
       ansible_host: 10.10.10.12
+    redhat-node:
+      ansible_host: 10.10.10.14
 
 dbservers:
   hosts:

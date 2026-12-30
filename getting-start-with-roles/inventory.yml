@@ -1,0 +1,14 @@
+backend-developers:
+  hosts:
+    node1:
+      ansible_host: 10.10.10.11
+
+web-developers:
+  hosts:
+    node2:
+      ansible_host: 10.10.10.12
+
+devmachines:
+  children:
+    web-developers:
+    backend-developers:

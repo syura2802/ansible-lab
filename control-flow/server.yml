@@ -1,0 +1,39 @@
+--- #We are going to demonstrate flow control within playbook
+
+- hosts: webservers
+  become: yes
+  vars:
+    users:
+      - Rishi
+      - Aaron
+      - Lakshman
+      - Sree
+      - JJ my baby boo
+  vars_files:
+    - ./{{ ansible_os_family}}.variables.yml
+  handlers:
+    - name: "restart the webserver"
+      service:
+        name: "{{ webserver}}"
+        state: restarted
+  tasks:
+    - name: install apache2 webserver
+      apt:
+        name: apache2
+        state: present
+      when: ansible_os_family == 'Debian'
+    - name: install httpd webserver
+      yum:
+        name: httpd
+        state: present
+      when: ansible_os_family == 'RedHat'
+    - name: remove previous user configuration
+      file:
+        path: /tmp/users.xml
+        state: absent
+    - name: setup user configuration
+      template:
+        src: ./users.xml.j2
+        dest: /tmp/users.xml
+      when: "'Rishi' in users"
+      notify: "restart the webserver"

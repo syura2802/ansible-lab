@@ -1,0 +1,33 @@
+--- 
+
+- hosts: devmachines
+  become: yes
+  remote_user: vagrant
+  roles:
+    - common
+
+- hosts: web-developers
+  become: yes
+  remote_user: vagrant
+  vars:
+    users:
+      - username: Rishi
+        shell: /bin/bash
+      - username: Aaron
+        shell: /bin/zsh
+  roles:
+    - nodejs
+    - frontendteam
+
+- hosts: backend-developers
+  become: yes
+  remote_user: vagrant
+  vars:
+    users:
+      - username: Lakshman
+        shell: /bin/zsh
+      - username: Sree
+        shell: /bin/bash
+  roles:
+    - flask
+    - backendteam
