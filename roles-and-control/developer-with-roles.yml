@@ -3,7 +3,10 @@
 - hosts: server
   become: yes
   remote_user: vagrant
-  roles:
+  vars:
+    nginx_server_name: syurapro
+    nginx_http_port: 5000
+  roles: 
     - nginx
 - hosts: devmachines
   become: yes

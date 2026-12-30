@@ -1,5 +1,9 @@
 #Geting up nginx service
 
+- name: verify that variables are defined
+  fail:
+    msg: Please check that you have defined both nginx_http_port and nginx_server_name
+  when: nginx_http_port == '' or nginx_server_name == ''
 - name: install nginx
   apt:
     name: nginx
@@ -9,10 +13,16 @@
   service:
     name: nginx
     state: started
+- name: add the project directory
+  synchronize:
+    src: "{{ nginx_server_name }}"
+    dest: /var/www/
 - name: update nginx configuration
   template:
     src: nginx.conf.j2
     dest: "/etc/nginx/sites-available/{{ nginx_server_name }}"
+  notify:
+    - restart nginx
 - name: enable the configuration
   file: 
     src: "/etc/nginx/sites-available/{{ nginx_server_name }}"

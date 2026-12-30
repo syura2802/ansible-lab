@@ -1,4 +1,4 @@
 ---
 
-nginx_http_port: 4000
-nginx_server_name: syurapro
+nginx_http_port: ''
+nginx_server_name: ''
