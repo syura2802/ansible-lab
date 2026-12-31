@@ -1,5 +1,5 @@
-var button = document.querySelector('clicky');
+var button = document.querySelector('#clicky');
 
-button.addEventlistener('click', function(e){
+button.addEventListener('click', function(e){
 	window.alert('You have clicked the button');
 });

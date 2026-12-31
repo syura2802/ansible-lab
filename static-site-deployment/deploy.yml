@@ -1,0 +1,34 @@
+--- #Deploy a static site using Ansible and NGINX
+
+- hosts: webserver
+  become: yes
+  tasks:
+    - name: install nginx
+      apt:
+        name: nginx
+        state: latest
+    - name: start nginx
+      service:
+        name: nginx
+        state: started
+    - name: add the project folder
+      synchronize:
+        src: ./awesome-site
+        dest: /var/www
+    - name: add the nginx configuration
+      synchronize:
+        src: ./awesome-site.nginx.conf
+        dest: /etc/nginx/sites-available/awesome-site
+    - name: deactivate the default nginx site
+      file:
+        path: /etc/nginx/sites-enabled/default
+        state: absent
+    - name: activate the new configuration
+      file: 
+        src: /etc/nginx/sites-available/awesome-site
+        dest: /etc/nginx/sites-enabled/awesome-site
+        state: link
+    - name: restart nginx
+      service:
+        name: nginx
+        state: restarted
